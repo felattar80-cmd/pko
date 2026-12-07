@@ -1,0 +1,2 @@
+.pk-links a.on { color: #fff; background: #721e2c; border-radius: 14px; }
+section[data-page], header[data-page] { animation: fadeUp .5s ease both; }

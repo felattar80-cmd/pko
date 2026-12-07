@@ -1,0 +1,19 @@
+#studio { padding: 40px 16px; text-align: center; background: #fff7f8; }
+.st-grid { max-width: 1000px; margin: 20px auto 0; display: flex; gap: 24px; flex-wrap: wrap; text-align: right; }
+.st-steps { flex: 1 1 340px; }
+.st-steps h3 { margin: 16px 0 8px; color: #721e2c; }
+.st-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.st-opts button { border: 1px solid #e1b4bc; background: #fff; border-radius: 20px; padding: 8px 14px; cursor: pointer; font: inherit; display: inline-flex; align-items: center; gap: 6px; transition: .2s; }
+.st-opts button small { color: #999; }
+.st-opts button i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid #ccc; }
+.st-opts button.on { background: #721e2c; color: #fff; border-color: #721e2c; transform: scale(1.05); }
+#st-card { width: 100%; border: 1px solid #e1b4bc; border-radius: 14px; padding: 10px; font: inherit; box-sizing: border-box; }
+.st-preview { flex: 1 1 280px; position: sticky; top: 16px; align-self: flex-start; text-align: center; background: #fff; border-radius: 24px; padding: 20px; box-shadow: 0 10px 30px rgba(114,30,44,.12); }
+.st-bq { position: relative; height: 220px; }
+.st-flowers { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: center; font-size: 44px; }
+.st-flowers span { display: inline-block; margin: 0 -8px; transform-origin: bottom center; transform: rotate(var(--a)); animation: pop .5s ease var(--d) both; }
+@keyframes pop { from { opacity: 0; transform: rotate(var(--a)) scale(0); } }
+.st-wrap { position: absolute; bottom: 0; left: 50%; width: 120px; height: 120px; transform: translateX(-50%); clip-path: polygon(10% 0, 90% 0, 65% 100%, 35% 100%); transition: background .3s; }
+.st-rb { position: absolute; bottom: 70px; left: 50%; width: 70px; height: 12px; border-radius: 6px; transform: translateX(-50%); transition: background .3s; }
+#st-sum { list-style: none; padding: 0; text-align: right; line-height: 1.8; }
+.st-price { color: #b24c5e; }

@@ -1,0 +1,11 @@
+#orders-fab { position: fixed; bottom: 18px; left: 18px; z-index: 900; background: #721e2c; color: #fff; border: 0; border-radius: 30px; padding: 12px 18px; font: inherit; cursor: pointer; box-shadow: 0 8px 20px rgba(114,30,44,.35); }
+#orders-fab.pulse { animation: pulse .5s ease 3; }
+@keyframes pulse { 50% { transform: scale(1.18); } }
+#orders-panel { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 1100; display: none; align-items: center; justify-content: center; padding: 16px; }
+#orders-panel.show { display: flex; }
+.op-box { position: relative; background: #fff; border-radius: 22px; padding: 22px; width: 100%; max-width: 520px; max-height: 85vh; overflow-y: auto; text-align: right; }
+.op-x { position: absolute; top: 10px; left: 12px; border: 0; background: none; font-size: 20px; cursor: pointer; }
+.op-item { border: 1px solid #f1d4d9; border-radius: 14px; padding: 12px; margin: 10px 0; }
+.op-item pre { white-space: pre-wrap; font: inherit; margin: 6px 0; }
+.op-st { color: #2e8b57; font-size: 14px; }
+.op-del { float: left; border: 0; background: #f8e8ea; border-radius: 10px; padding: 4px 10px; cursor: pointer; }

@@ -1,0 +1,4 @@
+.pk-social { display: flex; justify-content: center; gap: 14px; margin-bottom: 12px; }
+.pk-social a { width: 44px; height: 44px; border-radius: 50%; background: #721e2c; color: #fff; display: flex; align-items: center; justify-content: center; transition: .25s; }
+.pk-social a:hover { background: #b24c5e; transform: translateY(-4px) rotate(8deg); }
+.pk-social svg { width: 22px; height: 22px; }

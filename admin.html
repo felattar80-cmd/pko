@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petal Kiss | لوحة التحكم</title>
+<style>
+body{font-family:system-ui,Tahoma,sans-serif;background:#fff5f8;margin:0;padding:12px;color:#3a1a24}
+.wrap{max-width:980px;margin:0 auto}.box{background:#fff;border:1px solid #f1c9d3;border-radius:14px;padding:12px;margin:10px 0}
+input,textarea,select{padding:8px;border:1px solid #e5b8c4;border-radius:8px;font:inherit;max-width:100%}
+button{padding:8px 14px;border:0;border-radius:999px;background:#d9467a;color:#fff;font:inherit;cursor:pointer}
+button.g{background:#999}button.ok{background:#1b7f3b}button.on{background:#1b7f3b}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.err{color:#b00020}.msg{color:#1b7f3b}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+table{width:100%;border-collapse:collapse}td,th{padding:4px;border-top:1px solid #f1c9d3;text-align:right}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+var URL='https://wpwxmvgucnmobqzbislb.supabase.co', KEY='sb_publishable_AAMAeVbr1DRH43QXIyTaXw_1yb8bEH2', SK='pk-admin-session';
+var S={tab:'orders',err:'',msg:'',orders:[],products:[],fees:[],pay:[]};
+var STATUS={new:'جديد',confirmed:'متأكد',preparing:'بيتجهز',out_for_delivery:'في الطريق',delivered:'اتسلم',cancelled:'ملغي'};
+var PAYN={cash_on_delivery:'كاش عند الاستلام',instapay:'إنستا باي',wallet:'فودافون كاش',bank_transfer:'تحويل بنكي'};
+var PST={unpaid:'لسه (كاش)',awaiting_payment:'مستني التحويل',paid:'اتدفع'};
+function sess(){try{var s=JSON.parse(localStorage.getItem(SK)||'null');return s&&s.expires_at*1000>Date.now()+30000?s:null}catch(e){return null}}
+function api(p,o,auth){o=o||{};var s=auth?sess():null;if(auth&&!s)return Promise.reject(new Error('انتهت الجلسة، سجّلي دخول تاني'));
+ o.headers=Object.assign({apikey:KEY,Authorization:'Bearer '+(s?s.access_token:KEY),'Content-Type':'application/json'},o.headers||{});
+ return fetch(URL+p,o).then(function(r){return r.text().then(function(t){var b=t?JSON.parse(t):null;if(!r.ok)throw new Error((b&&(b.message||b.msg||b.error_description))||r.status);return b})})}
+function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function num(v){v=String(v).trim();return v===''?null:Number(v)}
+function flash(m){S.msg=m;draw();setTimeout(function(){S.msg='';draw()},2000)}
+function fail(x){S.err=x.message;if(/الجلسة|JWT/.test(x.message)){localStorage.removeItem(SK)}draw()}
+function load(){S.err='';return Promise.all([
+ api('/rest/v1/orders?select=*,order_items(*)&order=created_at.desc&limit=200',{},1),
+ api('/rest/v1/products?select=*&order=sort_order',{},1),
+ api('/rest/v1/delivery_fees?select=*&order=sort_order',{},1),
+ api('/rest/v1/payment_methods?select=*&order=sort_order',{},1)
+]).then(function(r){S.orders=r[0];S.products=r[1];S.fees=r[2];S.pay=r[3];draw()}).catch(fail)}
+function patch(path,body,after){return api(path,{method:'PATCH',body:JSON.stringify(body)},1).then(function(){flash('اتحفظ ✓');if(after)after()}).catch(fail)}
+window.A={
+ login:function(){var em=document.getElementById('em').value.trim(),pw=document.getElementById('pw').value;
+  api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:em,password:pw})}).then(function(r){
+   localStorage.setItem(SK,JSON.stringify({access_token:r.access_token,expires_at:r.expires_at}));load()}).catch(function(){S.err='الإيميل أو الباسورد غلط';draw()})},
+ logout:function(){localStorage.removeItem(SK);draw()},
+ tab:function(t){S.tab=t;draw()},
+ status:function(id,s){patch('/rest/v1/orders?id=eq.'+id,{status:s},function(){S.orders.forEach(function(o){if(o.id==id)o.status=s});draw()})},
+ paid:function(id){patch('/rest/v1/orders?id=eq.'+id,{payment_status:'paid'},function(){S.orders.forEach(function(o){if(o.id==id)o.payment_status='paid'});draw()})},
+ prod:function(id){var g=function(k){return document.getElementById(k+id)};patch('/rest/v1/products?id=eq.'+id,{name:g('n').value,price:num(g('p').value),price_min:num(g('a').value),price_max:num(g('b').value),active:g('v').checked})},
+ fee:function(gv,i){patch('/rest/v1/delivery_fees?governorate=eq.'+encodeURIComponent(gv),{fee:num(document.getElementById('f'+i).value)})},
+ pm:function(k){var g=function(x){return document.getElementById(x+k)};var a=g('a'),h=g('h');patch('/rest/v1/payment_methods?key=eq.'+k,{label:g('l').value,account_number:a?a.value||null:null,holder_name:h?h.value||null:null,enabled:g('e').checked})}
+};
+function draw(){var app=document.getElementById('app');
+ if(!sess()){app.innerHTML='<div class="box" style="max-width:380px;margin:60px auto"><h2>دخول الأدمن</h2><p><input id="em" type="email" placeholder="الإيميل" style="width:100%"></p><p><input id="pw" type="password" placeholder="الباسورد" style="width:100%"></p><button onclick="A.login()">دخول</button><p class="err">'+e(S.err)+'</p></div>';return}
+ var h='<div class="bar"><h2 style="flex:1;margin:0">لوحة تحكم Petal Kiss</h2>';
+ [['orders','الطلبات ('+S.orders.length+')'],['products','المنتجات'],['fees','التوصيل'],['pay','الدفع']].forEach(function(t){h+='<button class="'+(S.tab==t[0]?'':'g')+'" onclick="A.tab(\''+t[0]+'\')">'+t[1]+'</button>'});
+ h+='<button class="g" onclick="A.logout()">خروج</button></div><p class="err">'+e(S.err)+'</p><p class="msg">'+e(S.msg)+'</p>';
+ if(S.tab=='orders'){if(!S.orders.length)h+='<p>مفيش طلبات لسه.</p>';
+  S.orders.forEach(function(o){h+='<div class="box"><b>طلب #'+o.id+'</b> · '+new Date(o.created_at).toLocaleString('ar-EG')+' · '+e(STATUS[o.status])+(o.price_needs_confirmation?' <span class="err">· في سعر لازم يتأكد بالتليفون</span>':'')
+   +'<div>'+e(o.customer_name)+' · <a href="tel:'+e(o.customer_phone)+'">'+e(o.customer_phone)+'</a>'+(o.alt_phone?' · '+e(o.alt_phone):'')+'</div>'
+   +'<div>'+e([o.governorate,o.city!='-'?o.city:'',o.street,o.building].filter(Boolean).join(' - ')||o.address)+(o.landmark?' · علامة: '+e(o.landmark):'')+'</div>'
+   +(o.is_gift?'<div>🎁 هدية: '+e(o.recipient_name)+' · '+e(o.recipient_phone)+'</div>':'')
+   +'<ul>'+(o.order_items||[]).map(function(i){return '<li>'+e(i.product_name)+(i.detail&&i.detail!='من الموقع'?' ('+e(i.detail)+')':'')+' × '+i.qty+' · '+(i.unit_price==null?'السعر يتأكد':e(i.unit_price)+' ج')+'</li>'}).join('')+'</ul>'
+   +'<div>المجموع: '+o.total+' ج (توصيل '+o.delivery_fee+') · '+e(PAYN[o.payment_method]||o.payment_method)+' · '+e(PST[o.payment_status]||'')+(o.payment_reference?' · مرجع: '+e(o.payment_reference):'')
+   +(o.payment_status!='paid'&&o.payment_method!='cash_on_delivery'?' <button class="ok" onclick="A.paid('+o.id+')">تم الدفع</button>':'')+'</div><div class="row">'
+   +Object.keys(STATUS).map(function(s){return '<button class="'+(o.status==s?'on':'g')+'" onclick="A.status('+o.id+',\''+s+'\')">'+STATUS[s]+'</button>'}).join('')+'</div></div>'})}
+ if(S.tab=='products'){h+='<p>سيبي السعر فاضي لو بيتأكد بالتليفون. أسعار الموقع نفسه لسه في ملف script.js.</p><div style="overflow-x:auto"><table><tr><th>الاسم</th><th>السعر</th><th>من</th><th>إلى</th><th>ظاهر</th><th></th></tr>';
+  S.products.forEach(function(p){h+='<tr><td><input id="n'+p.id+'" value="'+e(p.name)+'" style="width:230px"></td><td><input id="p'+p.id+'" value="'+e(p.price==null?'':p.price)+'" style="width:70px"></td><td><input id="a'+p.id+'" value="'+e(p.price_min==null?'':p.price_min)+'" style="width:70px"></td><td><input id="b'+p.id+'" value="'+e(p.price_max==null?'':p.price_max)+'" style="width:70px"></td><td><input id="v'+p.id+'" type="checkbox"'+(p.active?' checked':'')+'></td><td><button onclick="A.prod('+p.id+')">حفظ</button></td></tr>'});h+='</table></div>'}
+ if(S.tab=='fees'){h+='<p>الفاضي = بيتأكد بالتليفون. الموقع بيقرا الأسعار دي أول ما يفتح.</p>';S.fees.forEach(function(f,i){h+='<div class="box row"><span style="flex:1">'+e(f.governorate)+'</span><input id="f'+i+'" value="'+e(f.fee==null?'':f.fee)+'" style="width:90px"><button onclick="A.fee(\''+e(f.governorate)+'\','+i+')">حفظ</button></div>'})}
+ if(S.tab=='pay'){h+='<p>فعّلي طريقة الدفع بس لما تتأكدي من الرقم. ملحوظة: اختيارات الدفع في الموقع نفسه موجودة في index.html.</p>';S.pay.forEach(function(m){h+='<div class="box row"><input id="l'+m.key+'" value="'+e(m.label)+'" style="width:200px">'+(m.key!='cash_on_delivery'?'<input id="a'+m.key+'" placeholder="رقم الحساب" value="'+e(m.account_number||'')+'"><input id="h'+m.key+'" placeholder="اسم صاحب الحساب" value="'+e(m.holder_name||'')+'">':'')+'<label><input id="e'+m.key+'" type="checkbox"'+(m.enabled?' checked':'')+'> مفعّل</label><button onclick="A.pm(\''+m.key+'\')">حفظ</button></div>'})}
+ app.innerHTML=h}
+draw();if(sess())load();
+</script></body></html>

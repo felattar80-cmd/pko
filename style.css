@@ -1,0 +1,314 @@
+body {
+  margin: 0;
+  background: #f8e4e6;
+  color: #721e2c;
+  font-family: sans-serif;
+  text-align: center;
+}
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 16px;
+  background: #fff;
+}
+nav a {
+  color: #721e2c;
+  text-decoration: none;
+  font-weight: bold;
+}
+.hero {
+  padding: 80px 20px;
+}
+.hero h1 {
+  font-size: 48px;
+  margin: 0;
+}
+.btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 28px;
+  background: #721e2c;
+  color: #fff;
+  border-radius: 30px;
+  text-decoration: none;
+}
+section {
+  padding: 40px 20px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 16px;
+}
+.photo {
+  height: 160px;
+  background: #f2cfd3;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+footer {
+  padding: 30px;
+  background: #721e2c;
+  color: #fff;
+}
+nav span {
+  background: #721e2c;
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+.card button {
+  margin-top: 8px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 20px;
+  background: #721e2c;
+  color: #fff;
+  cursor: pointer;
+}
+.box {
+  max-width: 480px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px;
+  text-align: right;
+}
+.box label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+}
+.box input, .box select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 4px;
+  border: 1px solid #e3b5bb;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+.box li {
+  margin: 6px 0;
+}
+.box li button {
+  border: 0;
+  background: none;
+  color: #c00;
+  cursor: pointer;
+}
+.total {
+  font-size: 20px;
+}
+.card img, .product img, .product-card img {
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+  object-fit: contain;
+  border-radius: 14px;
+  display: block;
+  margin: 0 auto 10px;
+}
+.tabs {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.tabs button {
+  border: 1px solid #721e2c;
+  background: #fff;
+  color: #721e2c;
+  padding: 8px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.tabs button.active {
+  background: #721e2c;
+  color: #fff;
+}
+.card select {
+  width: 90%;
+  padding: 8px;
+  margin-top: 8px;
+  border: 1px solid #e3b5bb;
+  border-radius: 12px;
+  font-family: inherit;
+}
+ 
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: auto;
+  z-index: 100;
+  padding: 20px;
+}
+.modal.open { display: flex; }
+.modal-box {
+  background: #fff;
+  border-radius: 20px;
+  max-width: 900px;
+  width: 100%;
+  padding: 20px;
+  text-align: center;
+}
+.modal-close {
+  border: 0;
+  background: #721e2c;
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.tiers {
+  list-style: none;
+  padding: 0;
+  text-align: right;
+}
+.tiers li {
+  padding: 8px 0;
+  border-bottom: 1px solid #f0d5d9;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+.gallery img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+}
+.card img {
+  width: 100%;
+  height: 260px;
+  max-height: none;
+  object-fit: contain;
+  background: #fbeef0;
+  border-radius: 14px;
+  margin: 0 0 10px;
+}
+.card h3 {
+  margin: 4px 0;
+}
+.card .price {
+  margin: 4px 0 10px;
+}
+.card button, .card .btn, .card select {
+  margin-top: auto;
+  width: 90%;
+  box-sizing: border-box;
+  text-align: center;
+  font-size: 14px;
+  padding: 10px;
+}
+.card select {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+@keyframes fall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.8; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+.hero h1 { animation: fadeUp 1s ease both; }
+.hero p { animation: fadeUp 1s ease 0.3s both; }
+.hero .btn { animation: fadeUp 1s ease 0.6s both, pulse 2.5s ease-in-out 2s infinite; }
+.card {
+  animation: fadeUp 0.6s ease both;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 30px rgba(114, 30, 44, 0.2);
+}
+.card img { transition: transform 0.4s; }
+.card:hover img { transform: scale(1.05); }
+.card button, .btn { transition: transform 0.2s, background 0.2s; }
+.card button:hover, .btn:hover { transform: scale(1.08); }
+.tabs button { transition: all 0.25s; }
+.tabs button:hover { transform: translateY(-2px); }
+.modal-box { animation: fadeUp 0.4s ease both; }
+.petal {
+  position: fixed;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  background: #f4a6b5;
+  border-radius: 80% 0 80% 0;
+  pointer-events: none;
+  z-index: 50;
+  animation: fall linear infinite;
+}
+img { max-width: 100%; }
+body { overflow-x: hidden; }
+@media (max-width: 600px) {
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+  }
+  .hero h1 { font-size: 36px; }
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 0 10px;
+  }
+  .card { padding: 8px; }
+  .card img { height: 170px; }
+  .card h3 { font-size: 14px; }
+  .card button, .card .btn, .card select {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .box { margin: 0 10px; padding: 14px; }
+  .modal { padding: 8px; }
+  .modal-box { padding: 12px; }
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+}
+body, input, select, button, a {
+  font-family: "Reem Kufi", sans-serif;
+}
+h1, h2, h3, .hero h1 {
+  font-family: "Aref Ruqaa", serif;
+}

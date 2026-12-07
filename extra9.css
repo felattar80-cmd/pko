@@ -1,0 +1,10 @@
+nav.pk-nav { position: sticky; top: 0; z-index: 800; display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: rgba(255,247,248,.95); backdrop-filter: blur(8px); box-shadow: 0 2px 12px rgba(114,30,44,.1); }
+.pk-links { display: flex; gap: 14px; flex: 1; flex-wrap: wrap; }
+.pk-links a { color: #721e2c; text-decoration: none; padding: 4px 6px; border-bottom: 2px solid transparent; transition: .2s; }
+.pk-links a:hover { border-color: #b24c5e; }
+.pk-burger { display: none; border: 0; background: none; font-size: 24px; color: #721e2c; cursor: pointer; }
+@media (max-width: 700px) {
+  .pk-burger { display: block; }
+  .pk-links { display: none; position: absolute; top: 100%; right: 0; left: 0; flex-direction: column; background: #fff7f8; padding: 12px 16px; box-shadow: 0 10px 20px rgba(0,0,0,.1); }
+  .pk-links.open { display: flex; }
+}
